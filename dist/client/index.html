@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Поля Дота Сражений — карточная дуэль на двоих. Соберите отряд в таверне, расставьте героев и штурмуйте трон.">
+  <title>Поля Дота Сражений — карточная дуэль</title>
+  <link rel="stylesheet" href="/style.css?v=shop-five-1">
+  <script type="module" src="/app.mjs?v=shop-five-1"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к игре</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Поля Дота Сражений, главная"><span class="crest" aria-hidden="true"><i></i><i></i><i></i></span><span>Поля Дота Сражений<small>ОСАДА У РЕКИ</small></span></a>
+    <div class="top-tools"><span id="online" class="connection"><i></i><span>Подключение</span></span><button class="icon subtle" id="rulesBtn" type="button" aria-label="Как играть" title="Как играть">?</button><button class="icon subtle" id="cardbookBtn" type="button" aria-label="Книга карт" title="Книга карт"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2c-2.7-2.1-6-2.5-9-1.6v14.6c3-.9 6.3-.5 9 1.6 2.7-2.1 6-2.5 9-1.6V3.6c-3-.9-6.3-.5-9 1.6Zm0 0v14.6M6 8a7 7 0 0 1 3 .6m-3 3a7 7 0 0 1 3 .6m6-3.6a7 7 0 0 1 3-.6m-3 4.2a7 7 0 0 1 3-.6"/></svg></button><button class="icon subtle" id="settingsBtn" type="button" aria-label="Настройки" title="Настройки">⚙</button></div>
+  </header>
+  <main id="content">
+    <section class="lobby" id="lobby">
+      <div class="lobby-back" aria-hidden="true"></div>
+      <div class="lobby-content">
+        <p class="eyebrow"><span class="small-line"></span> КАРТОЧНАЯ ДУЭЛЬ <span class="small-line"></span></p>
+        <h1>Поля Дота Сражений</h1>
+        <p class="lore">Таверна открыта. У реки уже ждут.</p>
+        <p class="lobby-copy">Собери отряд, выиграй больше линий и снеси трон соперника. Один стол для двух игроков.</p>
+        <div class="room-board">
+          <div class="room-meta"><span class="eyebrow">ОБЩАЯ КОМНАТА</span><strong id="occupancy">– / 2</strong></div>
+          <div class="room-seats" id="roomSeats"><span>Место 1</span><span>Место 2</span></div>
+          <p id="lobbyState" role="status">Проверяем комнату…</p>
+          <button type="button" id="joinBtn" class="gold-action" disabled>Участвовать</button>
+          <div id="lobbyActions" class="lobby-actions"><button type="button" class="subtle" data-ui="invite">Копировать ссылку</button><button type="button" class="subtle" data-ui="rules">Как играть</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="game" id="game" hidden aria-label="Игра">
+      <div class="game-heading">
+        <div class="throne throne-mine" data-faction="light"><div><span class="eyebrow" id="lightLabel">СВЕТ</span><div class="health-track" id="healthMineTrack"></div></div><strong id="healthMine">24</strong></div>
+        <div class="round-info"><span id="phaseTag" class="eyebrow">ЗАКУПКА</span><h1 id="roundLabel">Раунд 1</h1><span id="timerLabel" class="timer-label">–:–</span></div>
+        <div class="throne throne-foe" data-faction="dark"><strong id="healthFoe">24</strong><div><span class="eyebrow" id="darkLabel">ТЬМА</span><div class="health-track" id="healthFoeTrack"></div></div></div>
+      </div>
+      <div class="arena-with-thrones">
+        <aside class="throne-wing light-wing" aria-label="Трон Света"><img id="throneLight" class="throne-art" src="/art/throne-light.webp" alt="Трон Света" draggable="false"><span>Свет</span></aside>
+        <div class="battlefield" id="battlefield" aria-label="Три линии боя"></div>
+        <aside class="throne-wing dark-wing" aria-label="Трон Тьмы"><img id="throneDark" class="throne-art" src="/art/throne-dark.webp" alt="Трон Тьмы" draggable="false"><span>Тьма</span></aside>
+      </div>
+      <div class="field-footer"><span id="fieldHint">Выбери карту в таверне, затем место на линии или в запасе.</span><span id="oppStatus"></span></div>
+      <section id="runePanel" class="panel rune-panel" hidden></section>
+      <section id="tavernPanel" class="panel tavern" aria-label="Таверна">
+        <div class="panel-head"><div class="tavern-title"><span class="eyebrow">ЗАКУПКА · <span id="shelfCount">5 / 5</span></span><h2>Таверна <span id="tierTag" class="tier-tag">I</span></h2></div><div class="tavern-head-tools"><button type="button" class="subtle odds-btn" data-ui="shop-odds">Шансы</button><div class="tavern-wallet"><span aria-hidden="true">◈</span> <strong id="goldAmount">0</strong><span>золота</span></div></div></div>
+        <div class="recruit-grid"><div class="shop" id="shop" aria-label="Карты на полке"></div><div class="tavern-controls" id="tavernControls"></div></div><p id="shopStatus" class="shop-status" role="status" hidden></p>
+        <div class="reserve"><div class="reserve-group"><h3>Герои <span id="benchCount">0/4</span></h3><div id="bench" class="bench" aria-label="Запас героев"></div></div><div class="reserve-group creep-reserve"><h3>Крипы <span id="creepCount">0/2</span></h3><div id="creepBench" class="bench creep-bench" aria-label="Бесплатные крипы"></div><small>Два новых каждый раунд</small></div><div id="selection" class="selection"></div></div>
+      </section>
+      <section id="battlePanel" class="panel battle-panel" aria-live="polite" hidden>
+        <div class="panel-head"><div><span class="eyebrow">ПОВТОР РАУНДА</span><h2>Автобой <span id="tickTag" class="tier-tag"></span></h2></div><div id="battleActions" class="inline-actions"></div></div>
+        <ol id="combatLog" class="combat-log" aria-label="Журнал боя"></ol>
+      </section>
+      <section id="resultPanel" class="panel result-panel" aria-live="polite" hidden></section>
+      <div class="game-footer"><button type="button" class="subtle" data-ui="invite">Ссылка на комнату</button><button type="button" class="subtle" data-ui="leave">Выйти из партии</button></div>
+    </section>
+    <div id="recruitDock" class="recruit-dock" aria-label="Закупка: ресурсы и готовность" hidden>
+      <span class="dock-gold" aria-label="Доступное золото"><span aria-hidden="true">◈</span> <b id="dockGold">0</b><small>Золото</small></span>
+      <span id="dockTimer" class="dock-timer"><b id="dockTime">–:–</b><small>До боя</small></span>
+      <div id="dockAction"></div>
+    </div>
+  </main>
+  <footer class="footer"><span>ПОЛЯ ДОТА СРАЖЕНИЙ</span><span>Учебная сетевая игра · без регистрации</span></footer>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialogTitle"><form method="dialog"><button class="icon subtle close" aria-label="Закрыть">×</button></form><div id="dialogBody"></div></dialog>
+</body>
+</html>

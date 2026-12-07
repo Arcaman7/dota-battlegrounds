@@ -1,0 +1,4 @@
+worker-source.mjs
+node_modules/
+.wrangler/
+.sites-runtime/

@@ -1,0 +1,1 @@
+{"name":"tri-linii","version":"0.4.0","type":"module","private":true,"scripts":{"dev":"node scripts/preview.mjs","test":"node --test tests/*.test.mjs"}}
